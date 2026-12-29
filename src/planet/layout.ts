@@ -42,10 +42,10 @@ export function stratumAt(distance: number, count: number): number | null {
 export const stratumMiddle = (index: number, count: number) =>
   CRUST_RADIUS - ((index + 0.5) / count) * (CRUST_RADIUS - CORE_RADIUS)
 
-/** 해바라기 씨앗 배열. 행성이 늘어나도 서로 겹치지 않고 바깥으로 퍼진다. */
-export function galaxyPosition(id: number): Vector3 {
-  const r = 4.6 * Math.sqrt(id + 7)
-  const angle = id * GOLDEN + r * 0.012
-  const lift = (((id * 0.754877666) % 1) - 0.5) * 5
+/** order번째(1부터) 행성의 자리. 해바라기 씨앗 배열이라 행성이 늘어나도 서로 겹치지 않고 바깥으로 퍼진다. */
+export function galaxyPosition(order: number): Vector3 {
+  const r = 4.6 * Math.sqrt(order + 7)
+  const angle = order * GOLDEN + r * 0.012
+  const lift = (((order * 0.754877666) % 1) - 0.5) * 5
   return new Vector3(Math.cos(angle) * r, lift, Math.sin(angle) * r)
 }

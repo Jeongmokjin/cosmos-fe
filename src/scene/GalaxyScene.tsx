@@ -25,7 +25,8 @@ export function GalaxyScene({ onOpen }: { onOpen: (name: string) => void }) {
   const leaving = useRef(false)
   const pressed = useRef(new Set<string>())
 
-  const places = useMemo(() => planets.map((p) => galaxyPosition(p.id)), [planets])
+  // DB 번호는 건너뛸 수 있어서, 번호순으로 받은 목록의 순서로 자리를 정한다.
+  const places = useMemo(() => planets.map((_, i) => galaxyPosition(i + 1)), [planets])
   const sizeOf = (planet: PlanetSummary) => 0.75 + planet.appearance.radius * 0.65
 
   const meshes = useMemo(() => {
